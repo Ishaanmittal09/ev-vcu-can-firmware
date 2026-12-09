@@ -145,9 +145,12 @@ static void update_indicators(vcu_state_t *vcu, uint32_t now_ms) {
         vcu->ind_mode    = IND_MODE_HAZARD;
         vcu->ind_is_auto = false;
     } else {
-        /* Clear hazard once vehicle is upright again */
+        /* Clear hazard once vehicle is upright again and re-zero yaw reference */
         if (vcu->ind_mode == IND_MODE_HAZARD) {
             vcu->ind_mode = IND_MODE_OFF;
+            if (vcu->yaw_initialized) {
+                vcu->ref_yaw_deg = vcu->status2.yaw_deg;
+            }
         }
 
         /* 3. Manual Indicator Control (rising edge on switch) */
